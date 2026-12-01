@@ -1,8 +1,241 @@
 {
   "neighborhood": "South Boise Village",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "source_note": "City of Boise Development Tracker and Permitting & Licensing case files",
   "projects": [
+    {
+      "id": "PLN26-00594",
+      "address": "1911 S Manitou Ave",
+      "name": "Manitou Shop and ADU",
+      "kind": "ADU",
+      "summary": "New two-story detached building in the back yard: a 681 SF two-car garage and workshop on the ground floor with a 900 SF two-bedroom ADU. The 1,580 SF building was approved as an ADU plus an accessory structure over 1,000 SF. The existing 1,584 SF house stays.",
+      "stage": "Approval under appeal",
+      "stage_tone": "attention",
+      "next_step": "The decision was appealed. The Hearing Examiner will hold a public hearing; written testimony can be submitted before it.",
+      "filed": "2026-06-18",
+      "last_activity": "2026-11-30",
+      "team": "Property owner · Kings Roofing & Contracting · AP Drafting (plans)",
+      "attributes": {
+        "Zoning": "R-1C (Residential: Traditional)",
+        "Lot": "0.45 ac (232′ × 82′)",
+        "Units": "1 existing house + 1 ADU (2 bedrooms)",
+        "Size": "900 SF ADU + 681 SF garage/workshop (1,580 SF building)",
+        "Height": "2 stories · 24′-4″ (approved)",
+        "Setbacks": "About 46′ from rear line, 10′ from side fence, 50′ behind the house",
+        "Parking": "Two-car garage (two 9′ × 9′ doors); existing parking near house",
+        "Access": "Driveway from S Manitou Ave along the side of the lot"
+      },
+      "applications": [
+        {
+          "id": "CZC26-00227",
+          "type": "Zoning Certificate (ADU + accessory structure), related record",
+          "status": "Approved Oct 9, 2026"
+        },
+        {
+          "id": "CZC26-00227",
+          "type": "Appeal to Hearing Examiner",
+          "status": "Received Oct 19; hearing not scheduled"
+        }
+      ],
+      "images": [
+        {
+          "file": "pln26_00594_elevations_1.jpg",
+          "kind": "Elevations",
+          "caption": "Land Use Map, uploaded 11/24/2026 (CZC26-00227)",
+          "source": {
+            "record": "CZC26-00227",
+            "document": "PDS-Maps and Drawings - LAND USE MAP",
+            "uploaded": "11/24/2026",
+            "page": 1,
+            "retrieved": "2026-11-24",
+            "redacted": true
+          }
+        },
+        {
+          "file": "pln26_00594_site_plan_1.jpg",
+          "kind": "Site plan",
+          "caption": "Site Plan V2 9/23/2026, uploaded 09/25/2026 (CZC26-00227)",
+          "source": {
+            "record": "CZC26-00227",
+            "document": "PDS-Maps and Drawings - SITE PLAN V2 9/23/2026",
+            "uploaded": "09/25/2026",
+            "page": 1,
+            "retrieved": "2026-11-24",
+            "redacted": true
+          }
+        }
+      ],
+      "timeline": {
+        "step": 4,
+        "flag": "appealed",
+        "note": "Decision appealed; hearing to be scheduled",
+        "dates": {
+          "0": "2026-07-01",
+          "1": "2026-08-21",
+          "3": "2026-10-07",
+          "4": "2026-11-30"
+        }
+      },
+      "first_seen": "2026-10-01",
+      "primary_app": "CZC26-00227",
+      "lot_addresses": [
+        "1911 S MANITOU AVE"
+      ],
+      "notice": {
+        "kind": "Administrative decision notice",
+        "record": "CZC26-00227",
+        "document": "PDS-Maps and Drawings - NOTICING RADIUS MAP",
+        "uploaded": "10/07/2026",
+        "addresses": [
+          "1919 S MANITOU AVE",
+          "1920 S MANITOU AVE",
+          "1910 S MANITOU AVE",
+          "1907 S MANITOU AVE",
+          "1903 S MANITOU AVE",
+          "1421 W GARFIELD ST",
+          "1419 W GARFIELD ST"
+        ]
+      },
+      "flags": [
+        {
+          "type": "appeal",
+          "status": "upcoming",
+          "record": "CZC26-00227",
+          "label": "Appeal filed: public hearing coming",
+          "detail": "An appeal was filed (PDS-Project Report/Memo - APPEAL MEMO FOR THE DECEMBER 7, 2026 HE HEARING). The Hearing Examiner will hold a public hearing.",
+          "key": "appeal:CZC26-00227"
+        },
+        {
+          "type": "large_accessory",
+          "status": "info",
+          "record": "CZC26-00227",
+          "label": "Accessory building over 1,000 SF",
+          "detail": "The 1,580 SF two-story garage and ADU needed special approval findings for size and compatibility with the house and neighbors."
+        },
+        {
+          "type": "hearing",
+          "status": "upcoming",
+          "label": "Public hearing noticed",
+          "detail": "The city posted a hearing notice (PDS-Correspondence - NOTIFICATION LETTER FOR THE DECEMBER 7, 2026 HE HEARING). Testimony can be given in writing or at the hearing.",
+          "record": "CZC26-00227",
+          "key": "hearing:CZC26-00227",
+          "auto": true
+        }
+      ],
+      "contact": {
+        "planner": "Matt Denis",
+        "email": "MDenis@cityofboise.org",
+        "phone": "208-608-7100",
+        "source": "CZC26-00227 notice and appeal letter"
+      }
+    },
+    {
+      "id": "PLN26-00954",
+      "address": "1513 S Michigan Ave",
+      "name": "Demolish existing Single Family Dwelling. Then do a Small Lot with Single-Family Attached Homes",
+      "kind": "Small lots",
+      "summary": "Construction of a new two-story, two-unit townhouse. Added automatically from the City of Boise's case records; see the case file for full details.",
+      "stage": "Planning project in review",
+      "stage_tone": "review",
+      "next_step": "City review under way (status: Planning Application Review).",
+      "filed": "2026-10-29",
+      "last_activity": "2026-11-30",
+      "team": "Not shown",
+      "first_seen": "2026-10-31",
+      "auto": true,
+      "attributes": {
+        "Zoning": "R-1C",
+        "Lot": "Not shown",
+        "Units": "1 Existing SFD to be demolished 2 proposed SFD attached (approx. 2,200 sq ft each)",
+        "Size": "Not shown",
+        "Height": "Not shown",
+        "Setbacks": "Not shown",
+        "Parking": "One parking space per Single Family Dwelling Applicant is requesting a waiver to keep the attached sidewalks. Access to be taken from the alley.",
+        "Access": "Not shown"
+      },
+      "applications": [
+        {
+          "id": "BLD26-03031",
+          "type": "Demolition permit",
+          "status": "Received"
+        },
+        {
+          "id": "DRH26-00357",
+          "type": "Design Review",
+          "status": "In Review"
+        }
+      ],
+      "images": [
+        {
+          "file": "pln26_00954_elevations_1.jpg",
+          "kind": "Elevations",
+          "caption": "North And East Elevation 11-17-26, uploaded 11/30/2026 (DRH26-00357)",
+          "source": {
+            "record": "DRH26-00357",
+            "document": "PDS-Maps and Drawings - NORTH AND EAST ELEVATION 11-17-26",
+            "uploaded": "11/30/2026",
+            "page": 1,
+            "retrieved": "2026-11-30",
+            "redacted": true
+          }
+        },
+        {
+          "file": "pln26_00954_site_plan_1.jpg",
+          "kind": "Site plan",
+          "caption": "Site Plan And Landscape Plan, uploaded 10/14/2026 (PLN26-00954)",
+          "source": {
+            "record": "PLN26-00954",
+            "document": "PDS-Other Small Docs - SITE PLAN AND LANDSCAPE PLAN",
+            "uploaded": "10/14/2026",
+            "page": 1,
+            "retrieved": "2026-11-30",
+            "redacted": true
+          }
+        }
+      ],
+      "flags": [
+        {
+          "type": "demolition",
+          "status": "upcoming",
+          "label": "Demolition",
+          "detail": "Demolition application BLD26-03031.",
+          "record": "BLD26-03031",
+          "key": "demolition:BLD26-03031",
+          "auto": true
+        },
+        {
+          "type": "design_review",
+          "status": "upcoming",
+          "label": "Design review",
+          "detail": "Design review application DRH26-00357.",
+          "record": "DRH26-00357",
+          "key": "design_review:DRH26-00357",
+          "auto": true
+        },
+        {
+          "type": "waiver",
+          "status": "upcoming",
+          "label": "Waiver requested",
+          "detail": "One parking space per Single Family Dwelling Applicant is requesting a waiver to keep the attached sidewalks.",
+          "record": "PLN26-00954",
+          "key": "waiver-desc:PLN26-00954",
+          "auto": true
+        }
+      ],
+      "lot_addresses": [
+        "1513 S MICHIGAN AVE"
+      ],
+      "timeline": {
+        "step": 2,
+        "dates": {
+          "0": "2026-10-31",
+          "2": "2026-11-04"
+        },
+        "flag": null,
+        "note": "Planning project planning application review"
+      },
+      "primary_app": "PLN26-00954"
+    },
     {
       "id": "PLN26-01002",
       "address": "1919 S Euclid Ave",
@@ -69,132 +302,6 @@
         "note": "Planning project planning application review"
       },
       "primary_app": "PLN26-01002"
-    },
-    {
-      "id": "PLN26-00594",
-      "address": "1911 S Manitou Ave",
-      "name": "Manitou Shop and ADU",
-      "kind": "ADU",
-      "summary": "New two-story detached building in the back yard: a 681 SF two-car garage and workshop on the ground floor with a 900 SF two-bedroom ADU. The 1,580 SF building was approved as an ADU plus an accessory structure over 1,000 SF. The existing 1,584 SF house stays.",
-      "stage": "Approval under appeal",
-      "stage_tone": "attention",
-      "next_step": "The decision was appealed. The Hearing Examiner will hold a public hearing; written testimony can be submitted before it.",
-      "filed": "2026-06-18",
-      "last_activity": "2026-11-24",
-      "team": "Property owner · Kings Roofing & Contracting · AP Drafting (plans)",
-      "attributes": {
-        "Zoning": "R-1C (Residential: Traditional)",
-        "Lot": "0.45 ac (232′ × 82′)",
-        "Units": "1 existing house + 1 ADU (2 bedrooms)",
-        "Size": "900 SF ADU + 681 SF garage/workshop (1,580 SF building)",
-        "Height": "2 stories · 24′-4″ (approved)",
-        "Setbacks": "About 46′ from rear line, 10′ from side fence, 50′ behind the house",
-        "Parking": "Two-car garage (two 9′ × 9′ doors); existing parking near house",
-        "Access": "Driveway from S Manitou Ave along the side of the lot"
-      },
-      "applications": [
-        {
-          "id": "CZC26-00227",
-          "type": "Zoning Certificate (ADU + accessory structure), related record",
-          "status": "Approved Oct 9, 2026"
-        },
-        {
-          "id": "CZC26-00227",
-          "type": "Appeal to Hearing Examiner",
-          "status": "Received Oct 19; hearing not scheduled"
-        }
-      ],
-      "images": [
-        {
-          "file": "pln26_00594_elevations_1.jpg",
-          "kind": "Elevations",
-          "caption": "Land Use Map, uploaded 11/24/2026 (CZC26-00227)",
-          "source": {
-            "record": "CZC26-00227",
-            "document": "PDS-Maps and Drawings - LAND USE MAP",
-            "uploaded": "11/24/2026",
-            "page": 1,
-            "retrieved": "2026-11-24",
-            "redacted": true
-          }
-        },
-        {
-          "file": "pln26_00594_site_plan_1.jpg",
-          "kind": "Site plan",
-          "caption": "Site Plan V2 9/23/2026, uploaded 09/25/2026 (CZC26-00227)",
-          "source": {
-            "record": "CZC26-00227",
-            "document": "PDS-Maps and Drawings - SITE PLAN V2 9/23/2026",
-            "uploaded": "09/25/2026",
-            "page": 1,
-            "retrieved": "2026-11-24",
-            "redacted": true
-          }
-        }
-      ],
-      "timeline": {
-        "step": 4,
-        "flag": "appealed",
-        "note": "Decision appealed; hearing to be scheduled",
-        "dates": {
-          "0": "2026-07-01",
-          "1": "2026-08-21",
-          "3": "2026-10-07",
-          "4": "2026-11-10"
-        }
-      },
-      "first_seen": "2026-10-01",
-      "primary_app": "CZC26-00227",
-      "lot_addresses": [
-        "1911 S MANITOU AVE"
-      ],
-      "notice": {
-        "kind": "Administrative decision notice",
-        "record": "CZC26-00227",
-        "document": "PDS-Maps and Drawings - NOTICING RADIUS MAP",
-        "uploaded": "10/07/2026",
-        "addresses": [
-          "1919 S MANITOU AVE",
-          "1920 S MANITOU AVE",
-          "1910 S MANITOU AVE",
-          "1907 S MANITOU AVE",
-          "1903 S MANITOU AVE",
-          "1421 W GARFIELD ST",
-          "1419 W GARFIELD ST"
-        ]
-      },
-      "flags": [
-        {
-          "type": "appeal",
-          "status": "upcoming",
-          "record": "CZC26-00227",
-          "label": "Appeal filed: public hearing coming",
-          "detail": "An appeal was filed (PDS-Appeals - APPEAL APPLICATION & MEMORANDA 10/19/2026). The Hearing Examiner will hold a public hearing.",
-          "key": "appeal:CZC26-00227"
-        },
-        {
-          "type": "large_accessory",
-          "status": "info",
-          "record": "CZC26-00227",
-          "label": "Accessory building over 1,000 SF",
-          "detail": "The 1,580 SF two-story garage and ADU needed special approval findings for size and compatibility with the house and neighbors."
-        },
-        {
-          "type": "hearing",
-          "status": "upcoming",
-          "label": "Public hearing noticed",
-          "detail": "The city posted a hearing notice (PDS-Correspondence - NOTIFICATION LETTER FOR THE DECEMBER 7, 2026 HE HEARING). Testimony can be given in writing or at the hearing.",
-          "record": "CZC26-00227",
-          "key": "hearing:CZC26-00227",
-          "auto": true
-        }
-      ],
-      "contact": {
-        "planner": "Matt Denis",
-        "email": "MDenis@cityofboise.org",
-        "phone": "208-608-7100",
-        "source": "CZC26-00227 notice and appeal letter"
-      }
     },
     {
       "id": "PLN26-00096",
@@ -309,100 +416,6 @@
         "phone": "208-608-7087",
         "source": "SUB26-00033 action letter"
       }
-    },
-    {
-      "id": "PLN26-00954",
-      "address": "1513 S Michigan Ave",
-      "name": "Demolish existing Single Family Dwelling. Then do a Small Lot with Single-Family Attached Homes",
-      "kind": "Small lots",
-      "summary": "Construction of a new two-story, two-unit townhouse. Added automatically from the City of Boise's case records; see the case file for full details.",
-      "stage": "Planning project in review",
-      "stage_tone": "review",
-      "next_step": "City review under way (status: Planning Application Review).",
-      "filed": "2026-10-29",
-      "last_activity": "2026-11-17",
-      "team": "Not shown",
-      "first_seen": "2026-10-31",
-      "auto": true,
-      "attributes": {
-        "Zoning": "R-1C",
-        "Lot": "Not shown",
-        "Units": "1 Existing SFD to be demolished 2 proposed SFD attached (approx. 2,200 sq ft each)",
-        "Size": "Not shown",
-        "Height": "Not shown",
-        "Setbacks": "Not shown",
-        "Parking": "One parking space per Single Family Dwelling Applicant is requesting a waiver to keep the attached sidewalks. Access to be taken from the alley.",
-        "Access": "Not shown"
-      },
-      "applications": [
-        {
-          "id": "BLD26-03031",
-          "type": "Demolition permit",
-          "status": "Received"
-        },
-        {
-          "id": "DRH26-00357",
-          "type": "Design Review",
-          "status": "In Review"
-        }
-      ],
-      "images": [
-        {
-          "file": "pln26_00954_site_plan_1.jpg",
-          "kind": "Site plan",
-          "caption": "Site Plan And Landscape Plan, uploaded 10/14/2026 (PLN26-00954) (no elevations filed)",
-          "source": {
-            "record": "PLN26-00954",
-            "document": "PDS-Other Small Docs - SITE PLAN AND LANDSCAPE PLAN",
-            "uploaded": "10/14/2026",
-            "page": 1,
-            "retrieved": "2026-10-31",
-            "redacted": true
-          }
-        }
-      ],
-      "flags": [
-        {
-          "type": "demolition",
-          "status": "upcoming",
-          "label": "Demolition",
-          "detail": "Demolition application BLD26-03031.",
-          "record": "BLD26-03031",
-          "key": "demolition:BLD26-03031",
-          "auto": true
-        },
-        {
-          "type": "design_review",
-          "status": "upcoming",
-          "label": "Design review",
-          "detail": "Design review application DRH26-00357.",
-          "record": "DRH26-00357",
-          "key": "design_review:DRH26-00357",
-          "auto": true
-        },
-        {
-          "type": "waiver",
-          "status": "upcoming",
-          "label": "Waiver requested",
-          "detail": "One parking space per Single Family Dwelling Applicant is requesting a waiver to keep the attached sidewalks.",
-          "record": "PLN26-00954",
-          "key": "waiver-desc:PLN26-00954",
-          "auto": true
-        }
-      ],
-      "lot_addresses": [
-        "1513 S MICHIGAN AVE"
-      ],
-      "timeline": {
-        "step": 2,
-        "dates": {
-          "0": "2026-10-31",
-          "2": "2026-11-04"
-        },
-        "flag": null,
-        "note": "Planning project planning application review"
-      },
-      "primary_app": "PLN26-00954"
     },
     {
       "id": "PLN26-00941",
@@ -523,6 +536,11 @@
           "id": "CZC26-00249",
           "type": "Zoning Certificate (ADU)",
           "status": "Approved Oct 23, 2026"
+        },
+        {
+          "id": "BLD26-03658",
+          "type": "Building permit",
+          "status": "Prescreen"
         }
       ],
       "images": [
@@ -1112,6 +1130,24 @@
       "project": "PLN26-00096",
       "address": "1303 W Howard St",
       "change": "Public hearing scheduled for Dec 8, 2026 (City Council)."
+    },
+    {
+      "date": "2026-11-30",
+      "project": "PLN26-00594",
+      "address": "1911 S Manitou Ave",
+      "change": "Appeal filed on CZC26-00227."
+    },
+    {
+      "date": "2026-11-30",
+      "project": "PLN26-00954",
+      "address": "1513 S Michigan Ave",
+      "change": "Drawings updated from PDS-Maps and Drawings - NORTH AND EAST ELEVATION 11-17-26, PDS-Other Small Docs - SITE PLAN AND LANDSCAPE PLAN."
+    },
+    {
+      "date": "2026-11-30",
+      "project": "PLN26-00768",
+      "address": "1113 W Garfield St",
+      "change": "New application filed: BLD26-03658 (building permit)."
     }
   ],
   "record_urls": {
@@ -1143,6 +1179,7 @@
     "PLN26-01002": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00XA6&agencyCode=BOISE",
     "BLD26-01682": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26CAP&capID2=00000&capID3=00HRL&agencyCode=BOISE",
     "MIS26-00121": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26CAP&capID2=00000&capID3=00HBD&agencyCode=BOISE",
-    "CZC26-00288": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00Y5X&agencyCode=BOISE"
+    "CZC26-00288": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00Y5X&agencyCode=BOISE",
+    "BLD26-03658": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26CAP&capID2=00000&capID3=0104P&agencyCode=BOISE"
   }
 }

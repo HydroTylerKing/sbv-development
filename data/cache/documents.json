@@ -99,7 +99,8 @@
       "PDS-Correspondence - NOTIFICATION LETTER FOR THE DECEMBER 7, 2026 HE HEARING | 11/18/2026",
       "PDS-Maps and Drawings - LAND USE MAP | 11/24/2026",
       "PDS-Maps and Drawings - ZONING MAP | 11/24/2026",
-      "PDS-Maps and Drawings - AERIAL MAP | 11/24/2026"
+      "PDS-Maps and Drawings - AERIAL MAP | 11/24/2026",
+      "PDS-Project Report/Memo - APPEAL MEMO FOR THE DECEMBER 7, 2026 HE HEARING | 11/30/2026"
     ],
     "appeal_end": "10/19/2026",
     "url": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00OHT&agencyCode=BOISE",
@@ -433,7 +434,17 @@
     "status": "In Review",
     "documents": [
       "PDS-Application | 11/03/2026",
-      "PDS-Receipts - | 11/17/2026"
+      "PDS-Receipts - | 11/17/2026",
+      "PDS-Maps and Drawings - NORTH AND EAST ELEVATION 11-17-26 | 11/30/2026",
+      "PDS-Maps and Drawings - SOUTH AND WEST ELEVATION 11-17-26 | 11/30/2026",
+      "PDS-Letter of Intent - DETAILED LETTER OF EXPLANATION 11-17-26 | 11/30/2026",
+      "PDS-Maps and Drawings - SITE AND LANDSCAPE PLAN 11-17-26. | 11/30/2026",
+      "PDS-Maps and Drawings - MOBILITY PLAN 11-17-26 | 11/30/2026",
+      "PDS-Maps and Drawings - MAIN FLOOR PLAN 11-17-26 | 11/30/2026",
+      "PDS-Maps and Drawings - UPPER FLOOR PLAN 11-17-26 | 11/30/2026",
+      "PDS-Statement of Legal Interest - STATEMENT-LEGAL-INTEREST 11-17-26 | 11/30/2026",
+      "PDS-Other Small Docs - VEOLIA FIRE FLOW INFORMATION 11-17-26 | 11/30/2026",
+      "PDS-Photos - SITE PHOTOS 11-17-26 | 11/30/2026"
     ],
     "appeal_end": null,
     "url": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00XBJ&agencyCode=BOISE",
@@ -509,5 +520,14 @@
     "appeal_end": null,
     "url": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00Y5X&agencyCode=BOISE",
     "project": "PLN26-01002"
+  },
+  "BLD26-03658": {
+    "status": "Prescreen",
+    "documents": [
+      "PDS-Permit Application | 11/30/2026"
+    ],
+    "appeal_end": null,
+    "url": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26CAP&capID2=00000&capID3=0104P&agencyCode=BOISE",
+    "project": "PLN26-00768"
   }
 }
