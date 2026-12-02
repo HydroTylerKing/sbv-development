@@ -4,7 +4,8 @@ A public web page that tracks active zoning and planning cases in the South Bois
 
 - key attributes (zoning, lot, units, size, height, setbacks, parking, access) taken from the city's documents;
 - an approval timeline, and flags for anything neighbors may want to weigh in on (variances, appeals, hearings, comment deadlines);
-- the most recent drawings from the City of Boise case files (phone numbers and emails blacked out);
+- the most recent drawings from the City of Boise case files: elevations, floor plans, site plan and landscape plan (phone numbers and emails blacked out);
+- a list of each project's city documents (decision letters, staff memos, appeals, notices, agency comments, drawings) linked to the case file;
 - a lot map with each project's notice area, drawn from the city's noticing radius maps.
 
 **Live page:** https://hydrotylerking.github.io/sbv-development/
@@ -20,7 +21,7 @@ This is a screening tool built from public records. It is not an official city r
    - **new projects** are added with the details the city publishes: description, zoning, lot size, units and parking from the city's concept review, applications, drawings and notice area;
    - **status changes** update the stage, timeline and next step: approvals, returns, withdrawals;
    - **appeals, hearing dates and appeal deadlines** become neighbor flags, and close on their own when the date passes;
-   - **new drawings** (elevations, renderings, plan sets, otherwise site plans or plats) are rendered with the City of Boise source stamped on them;
+   - **new drawings** (the newest elevations, floor plans, site plan or plat and landscape plan, taken from a combined plan set when there is no separate document; maps such as zoning, land use and aerial maps are left out) are rendered with the City of Boise source stamped on them;
    - **notice areas** are read from the city's noticing radius maps;
    - **finished projects** (withdrawn, expired, or approved with no appeal for 30 days) move to "Not shown";
 3. redraws the lot map, rebuilds the page and publishes it to GitHub Pages;

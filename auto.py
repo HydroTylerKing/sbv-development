@@ -33,9 +33,22 @@ DONE = re.compile(r"expired|withdrawn|void|denied|cancel|closed|not needed", re.
 APPROVED = re.compile(r"approved|issued|entitled|recorded|finaled", re.I)
 RETURNED = re.compile(r"returned", re.I)
 PENDING = re.compile(r"pending application|awaiting application|application submittal", re.I)
-DRAWING = re.compile(r"ELEV|RENDER|PLAN SET|ARCHITECT|BUILDING PLANS|DRAWINGS|PERMIT PLANS", re.I)
+DRAWING = re.compile(r"ELEV|RENDER|PLAN SET|ARCHITECT|BUILDING PLANS|DRAWINGS|PERMIT PLANS|FLOOR|LANDSCAPE PLAN|SITE PLAN|PLAT\b|LAYOUT", re.I)
 SITEPLAN = re.compile(r"SITE PLAN|PLAT\b|PRELIMINARY PLAT|LAYOUT", re.I)
-SKIP_DOC = re.compile(r"NOTICING RADIUS|NOTICE|RECEIPT|APPLICATION$|COMMENTS|PHOTO|LEGAL INTEREST|TRANSMITTAL", re.I)
+SKIP_DOC = re.compile(r"NOTICING RADIUS|NOTICE|RECEIPT|APPLICATION$|COMMENTS|PHOTO|LEGAL INTEREST|TRANSMITTAL|\bMAP\b|VICINITY|AERIAL", re.I)
+PLANSET = re.compile(r"PLAN SET|ARCHITECT|BUILDING PLANS|DRAWINGS|PERMIT PLANS|PLANS?$", re.I)
+# What the report shows for each project, in this order: (kind, document title pattern, page text pattern, pages)
+DRAWING_KINDS = [
+    ("Elevations", re.compile(r"ELEV|RENDER", re.I), r"ELEVATION|RENDERING", 2),
+    ("Floor plans", re.compile(r"FLOOR", re.I), r"FLOOR PLAN|MAIN LEVEL|UPPER LEVEL|SECOND FLOOR|FIRST FLOOR", 2),
+    ("Site plan", re.compile(r"SITE PLAN|PLAT\b|LAYOUT", re.I), r"SITE PLAN|PLAT", 1),
+    ("Landscape plan", re.compile(r"LANDSCAPE", re.I), r"LANDSCAPE PLAN|PLANTING", 1),
+]
+DRAWINGS_VERSION = 2   # raise to redo every project's drawings on the next run
+# City documents listed under each project (by the city's document category)
+DOC_KEEP = re.compile(r"LETTER OF INTENT|ACTION LETTER|PROJECT REPORT|MEMO|APPEAL|LEGAL NOTICE|CORRESPONDENCE|AGENCY COMMENTS|"
+                      r"CONCEPT REVIEW|MAPS AND DRAWINGS|MINUTES|RECORD OF SURVEY|AGREEMENT|DEMOLITION|DECISION|STAFF REPORT|PERMIT -", re.I)
+DOC_DROP = re.compile(r"RECEIPT|NOTICING RADIUS|TRANSMITTAL|LEGAL INTEREST", re.I)
 
 
 # ---------------------------------------------------------------- small helpers
@@ -58,6 +71,32 @@ def label(rid):
 
 def doc_name(entry):
     return entry.split(" | ")[0]
+
+
+def doc_title(entry):
+    """The document's own title, without the city's category prefix ("PDS-Maps and Drawings - ELEVATIONS V2" -> "ELEVATIONS V2")."""
+    name = doc_name(entry)
+    return name.split(" - ", 1)[1].strip() if " - " in name else name
+
+
+UPPER_WORDS = {"HE", "ACHD", "ADU", "ADUS", "ITD", "DEQ", "CUP", "P&Z", "PZ", "LLC", "BSU", "HOA", "ID", "SF", "II", "III", "NE", "NW", "SE", "SW"}
+
+
+def nice_title(t):
+    """City document titles are all caps; make them readable but keep acronyms and version tags."""
+    out = []
+    for w in (t or "").split():
+        core = w.strip(",.:;()")
+        if core.upper() in UPPER_WORDS or re.fullmatch(r"V\d+|[A-Z]{3}\d{2}-\d+", core.upper()):
+            out.append(w.upper())
+        else:
+            out.append(w.capitalize() if w.isupper() or w.islower() else w)
+    return " ".join(out)
+
+
+def is_drawing(entry):
+    t = doc_title(entry)
+    return bool(t) and bool(DRAWING.search(t)) and not SKIP_DOC.search(t)
 
 
 def doc_date(entry):
@@ -125,15 +164,20 @@ def download(run, rid, name):
     return None
 
 
-def pages_with(pdf, words, limit):
+def pages_with(pdf, words, limit, skip=()):
+    """Pages whose text matches `words` (first page if none match). Uses pdftotext so big plan sets stay light on memory."""
+    import subprocess
     try:
-        import pdfplumber
-        with pdfplumber.open(pdf) as doc:
-            hits = [i + 1 for i, pg in enumerate(doc.pages) if re.search(words, pg.extract_text() or "", re.I)]
-            n = len(doc.pages)
+        text = subprocess.run(["pdftotext", "-q", pdf, "-"], capture_output=True, text=True, timeout=300).stdout
     except Exception:
         return [1]
-    return (hits or [1])[:limit] if n > 1 else [1]
+    pages = text.split("\f")
+    if pages and not pages[-1].strip():
+        pages = pages[:-1]
+    hits = [i + 1 for i, t in enumerate(pages) if re.search(words, t, re.I) and i + 1 not in skip]
+    if len(pages) <= 1:
+        return [1]
+    return hits[:limit]
 
 
 def page_width_in(pdf, page):
@@ -156,45 +200,90 @@ def render(run, pdf, page, out, rid):
 
 
 def refresh_drawings(p, candidates, run, data, report):
-    """candidates: [(rid, entry)] of drawing documents. Uses the newest elevation set, else the newest site plan."""
-    elev = [c for c in candidates if DRAWING.search(doc_name(c[1])) and not SKIP_DOC.search(doc_name(c[1]))]
-    site = [c for c in candidates if SITEPLAN.search(doc_name(c[1])) and not SKIP_DOC.search(doc_name(c[1]))]
-    newest = lambda cs: max(cs, key=lambda c: doc_date(c[1]) or dt.date.min) if cs else None
-    picks = []
-    e, s_ = newest(elev), newest(site)
-    for kind, c, words, limit in (("Elevations", e, r"ELEVATION|RENDER", 2), ("Site plan", s_, r"SITE PLAN|PLAT", 1)):
-        if not c:
-            continue
+    """candidates: [(rid, entry)] of documents on the property. Shows the newest elevations, floor plans, site plan
+    and landscape plan the city has posted; kinds with no document of their own are looked for in a combined plan set."""
+    cands = [c for c in candidates if is_drawing(c[1])]
+    newest = lambda cs: max(cs, key=lambda c: (doc_date(c[1]) or dt.date.min, doc_title(c[1]))) if cs else None
+    pdfs = {}
+
+    def pdf_of(c):
         rid, entry = c
-        name, up = doc_name(entry), entry.split(" | ")[-1]
-        try:
-            pdf = download(run, rid, name)
-        except RuntimeError as err:
-            report.append(f"WARNING       could not download {rid} {name}: {str(err).splitlines()[-1]}")
-            continue
-        if not pdf or not pdf.lower().endswith(".pdf"):
-            continue
-        for n, page in enumerate(pages_with(pdf, words, limit), 1):
-            slug = re.sub(r"[^a-z0-9]+", "_", f"{p['id']}_{kind}_{n}".lower())
-            out = os.path.join(IMAGES, slug + ".jpg")
+        key = (rid, doc_name(entry))
+        if key not in pdfs:
             try:
-                render(run, pdf, page, out, rid)
+                f = download(run, rid, doc_name(entry))
             except RuntimeError as err:
-                report.append(f"WARNING       could not render {name} page {page}: {str(err).splitlines()[-1]}")
+                report.append(f"WARNING       could not download {rid} {doc_name(entry)}: {str(err).splitlines()[-1]}")
+                f = None
+            pdfs[key] = f if f and f.lower().endswith(".pdf") else None
+        return pdfs[key]
+
+    plansets = sorted([c for c in cands if PLANSET.search(doc_title(c[1])) and not any(pat.search(doc_title(c[1])) for _, pat, _, _ in DRAWING_KINDS)],
+                      key=lambda c: doc_date(c[1]) or dt.date.min, reverse=True)
+    picks, used = [], {}
+    for kind, pat, words, limit in DRAWING_KINDS:
+        own = newest([c for c in cands if pat.search(doc_title(c[1]))])
+        sources = ([own] if own else []) + plansets[:1]
+        for c in sources:
+            pdf = pdf_of(c)
+            if not pdf:
                 continue
-            picks.append({"file": os.path.basename(out), "kind": "Elevations" if kind == "Elevations" else ("Plat" if "PLAT" in name.upper() else "Site plan"),
-                          "caption": f"{name.split(' - ', 1)[-1].title()}, uploaded {up} ({rid})" + ("" if kind == "Elevations" or e else " (no elevations filed)"),
-                          "source": {"record": rid, "document": name, "uploaded": up, "page": page,
-                                     "retrieved": TODAY.isoformat(), "redacted": os.environ.get("SBV_REDACT_CONTACTS", "true").lower() != "false"}})
+            taken = used.setdefault(pdf, set())
+            pages = pages_with(pdf, words, limit, skip=taken)
+            if not pages and c is own:
+                pages = [n for n in range(1, limit + 1) if n not in taken][:1] or [1]
+            if not pages:
+                continue
+            rid, entry = c
+            name, up = doc_name(entry), entry.split(" | ")[-1]
+            for n, page in enumerate(pages, 1):
+                slug = re.sub(r"[^a-z0-9]+", "_", f"{p['id']}_{kind}_{n}".lower())
+                out = os.path.join(IMAGES, slug + ".jpg")
+                try:
+                    render(run, pdf, page, out, rid)
+                except RuntimeError as err:
+                    report.append(f"WARNING       could not render {name} page {page}: {str(err).splitlines()[-1]}")
+                    continue
+                taken.add(page)
+                k = "Plat" if kind == "Site plan" and "PLAT" in doc_title(entry).upper() else kind
+                cap = f"{nice_title(doc_title(entry))}, uploaded {up} ({rid})" + (f", page {page}" if c is not own else "")
+                picks.append({"file": os.path.basename(out), "kind": k, "caption": cap,
+                              "source": {"record": rid, "document": name, "uploaded": up, "page": page,
+                                         "retrieved": TODAY.isoformat(),
+                                         "redacted": os.environ.get("SBV_REDACT_CONTACTS", "true").lower() != "false"}})
+            break
     if picks:
+        if not any(i["kind"] == "Elevations" for i in picks):
+            picks[0]["caption"] += " (no elevations filed)"
         old = {i["file"] for i in p.get("images", [])}
+        changed = [(i["file"], i["source"]["document"], i["source"]["page"]) for i in picks] != \
+                  [(i["file"], i.get("source", {}).get("document"), i.get("source", {}).get("page")) for i in p.get("images", [])]
         p["images"] = picks
         for f in old - {i["file"] for i in picks}:
             try:
                 os.remove(os.path.join(IMAGES, f))
             except OSError:
                 pass
-        log(data, p, f"Drawings updated from {', '.join(sorted({i['source']['document'] for i in picks}))}.", report)
+        if changed:
+            log(data, p, f"Drawings updated from {', '.join(sorted({nice_title(doc_title(i['source']['document'])) for i in picks}))}.", report)
+    p["drawings_v"] = DRAWINGS_VERSION
+
+
+def list_documents(p, rids, now):
+    """The project's key city documents (letters, decisions, staff memos, appeals, notices, agency comments, drawings)."""
+    docs = []
+    for rid in sorted(rids):
+        for entry in (now.get(rid) or {}).get("documents", []):
+            name = doc_name(entry)
+            cat = name.split(" - ", 1)[0].replace("PDS-", "").strip(" -")
+            if not (DOC_KEEP.search(name) or is_drawing(entry)) or DOC_DROP.search(name):
+                continue
+            d = doc_date(entry)
+            title = doc_title(entry) if " - " in name else ""
+            docs.append({"record": rid, "category": cat, "title": nice_title(title or cat),
+                         "date": d.isoformat() if d else None})
+    docs.sort(key=lambda x: x["date"] or "", reverse=True)
+    p["documents"] = docs
 
 
 def refresh_notice(p, rid, entry, run, data, report):
@@ -278,7 +367,7 @@ def apply_document(p, rid, entry, data, report, run, drawing_queue):
         set_flag(p, "hearing", "upcoming", "Public hearing noticed",
                  f"The city posted a hearing notice ({doc_name(entry)}). Testimony can be given in writing or at the hearing.", rid)
         log(data, p, f"Hearing notice posted on {rid}.", report)
-    if DRAWING.search(name) or SITEPLAN.search(name):
+    if is_drawing(entry):
         drawing_queue.append((rid, entry))
 
 
@@ -472,8 +561,10 @@ def new_project(pid, t, data, fetch_record, fetch_related, run, report):
                 apply_document(p, rid, entry, data, [], run, [])
             if "NOTICING RADIUS" in nm and (notice is None or (doc_date(entry) or dt.date.min) > (doc_date(notice[1]) or dt.date.min)):
                 notice = (rid, entry)
-            if DRAWING.search(nm) or SITEPLAN.search(nm):
+            if is_drawing(entry):
                 queue.append((rid, entry))
+    list_documents(p, recs, {rid: {"documents": [" | ".join([d["cells"][0], d["cells"][-1]]) for d in r.get("documents", [])]}
+                             for rid, r in recs.items()})
     dedupe_flags(p)
     data["projects"].append(p)
     log(data, p, f"New project added automatically: {p['name']}.", report)
@@ -560,10 +651,12 @@ def apply(data, state, report, fetch_record, fetch_related, run):
                     apply_document(p, rid, entry, data, report, run, queue)
         if latest and latest.isoformat() > (p.get("last_activity") or ""):
             p["last_activity"] = latest.isoformat()
-        if queue:
+        if queue or p.get("drawings_v") != DRAWINGS_VERSION:
             # include every drawing on the property so the newest set wins
-            allc = [(r, e) for r in rids for e in now[r].get("documents", []) if DRAWING.search(doc_name(e)) or SITEPLAN.search(doc_name(e))]
-            refresh_drawings(p, allc, run, data, report)
+            allc = [(r, e) for r in rids for e in now[r].get("documents", []) if is_drawing(e)]
+            if allc:
+                refresh_drawings(p, allc, run, data, report)
+        list_documents(p, rids, now)
         upkeep(p, data, report, tracker, now)
         dedupe_flags(p)
 

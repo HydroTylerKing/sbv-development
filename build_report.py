@@ -243,6 +243,20 @@ def img_uri(path):
         return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
 
 
+def docs_html(p):
+    docs = p.get("documents") or []
+    if not docs:
+        return ""
+    def row(d):
+        when = dt.date.fromisoformat(d["date"]).strftime("%b %-d, %Y") if d.get("date") else ""
+        return (f'<li><time>{esc(when)}</time><a href="{esc(rec_url(d["record"]))}" target="_blank" rel="noopener">{esc(d["title"])}</a>'
+                f'<small>{esc(d["category"])} · {esc(d["record"])}</small></li>')
+    return (f'<details class="docs"><summary><span class="lbl">City documents</span><b>{len(docs)}</b>'
+            f'<span class="newest">newest {esc(fmt_date(docs[0].get("date")))}</span></summary>'
+            f'<ul>{"".join(row(d) for d in docs)}</ul>'
+            '<p class="docnote">Each link opens the city case file; the documents are under Record Info → Attachments.</p></details>')
+
+
 def project_html(p, img_dir, idx):
     imgs = [i for i in p.get("images", []) if os.path.exists(os.path.join(img_dir, i["file"]))]
     pid = p["id"].lower()
@@ -283,6 +297,7 @@ def project_html(p, img_dir, idx):
       <dl class="grid">{attrs}</dl>
       <div class="next"><span class="lbl">Next step</span><p>{esc(p["next_step"])}</p></div>
       {f'<div class="apps"><span class="lbl">Applications</span><ul>{apps}</ul></div>' if apps else ''}
+      {docs_html(p)}
       <div class="foot">
         <div><span class="lbl">Project</span><code>{esc(p["id"])}</code></div>
         <div><span class="lbl">Filed</span>{fmt_date(p["filed"])}</div>
@@ -436,6 +451,21 @@ code {{ font-family: var(--mono); font-size: .86em; }}
 .apps ul {{ list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }}
 .apps li {{ display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 8px; font-size: 13px; align-items: baseline; }}
 .apps em {{ font-style: normal; color: var(--muted); font-size: 12px; text-align: right; }}
+.docs {{ border-bottom: 1px solid var(--rule); }}
+.docs summary {{ padding: 12px 18px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; list-style: none; }}
+.docs summary::-webkit-details-marker {{ display: none; }}
+.docs summary::after {{ content: "Show"; margin-left: auto; font-size: 12px; color: var(--accent); font-weight: 600; }}
+.docs[open] summary::after {{ content: "Hide"; }}
+.docs summary .lbl {{ margin: 0; }}
+.docs summary b {{ font-size: 13px; }}
+.docs summary .newest {{ font-size: 12px; color: var(--muted); }}
+.docs ul {{ list-style: none; margin: 0; padding: 0 18px 4px; display: grid; gap: 7px; max-height: 340px; overflow-y: auto; }}
+.docs li {{ display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 10px; font-size: 13px; line-height: 1.35; }}
+.docs li time {{ color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; grid-row: span 2; }}
+.docs li a {{ color: var(--ink); overflow-wrap: anywhere; }}
+.docs li a:hover {{ color: var(--accent); }}
+.docs li small {{ color: var(--muted); font-size: 11.5px; }}
+.docs .docnote {{ margin: 6px 18px 12px; font-size: 12px; color: var(--muted); }}
 .foot {{ display: grid; grid-template-columns: 1fr 1fr 1fr; font-size: 13px; background: var(--accent-soft); }}
 .foot > div {{ padding: 10px 18px; border-right: 1px solid var(--rule); font-variant-numeric: tabular-nums; }}
 .foot > div:nth-child(3) {{ border-right: 0; }}

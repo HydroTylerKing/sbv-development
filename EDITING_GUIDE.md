@@ -29,6 +29,7 @@ The report updates itself every morning (see README.md), so you never have to ed
 | `contact` | Assigned city planner, as named in a city notice or letter: `planner`, `email`, `phone`, `source` |
 | `applications`, `primary_app` | City case numbers shown, and the one the overview links to |
 | `images` | Drawings shown, each with `file`, `kind`, `caption`, `source` (record, document name, upload date, page) |
+| `documents` | The project's city documents (record, category, title, date); rewritten every run |
 | `lot_addresses` | Site address(es) exactly as the county parcel layer lists them, e.g. "1911 S MANITOU AVE" |
 | `notice` | Notice area: `record`, `document`, `uploaded`, and either `addresses` (from the city's radius map) or `radius_ft` (when a staff report gives a distance) |
 | `first_seen` | Date the project was first added; the page shows "New this week" for 7 days |
@@ -44,7 +45,7 @@ Top-level fields: `changelog` (the "Recent changes" list; the daily run adds to 
 ```
 On your computer, `python sbvmap.py notice "<map>.pdf" "<project address>"` prints the list for maps it can read.
 
-**A different drawing.** The run picks the newest elevation, rendering or plan-set document, otherwise the newest site plan or plat. To use a specific sheet instead, run this on your computer:
+**A different drawing.** The run shows the newest elevations, floor plans, site plan (or plat) and landscape plan, matched on the document title; a kind with no document of its own is taken from the matching pages of the newest plan set. To redo every project's drawings on the next run, raise `DRAWINGS_VERSION` in `auto.py`. To use a specific sheet instead, run this on your computer:
 ```
 python aca.py CASE-ID downloads --match "ELEV"
 python redact.py "downloads/<file>.pdf" PAGE images/<name>.jpg --record CASE-ID --retrieved YYYY-MM-DD
