@@ -28,7 +28,8 @@
       "PDS-Agency Comments - BOISE FIRE COMMENTS 10.9.2026 | 10/23/2026",
       "PDS-Agency Comments - VEOLIA WATER COMMENTS 10.2.2026 | 10/23/2026",
       "PDS-Agency Comments - ACHD COMMENTS 10.7.2026 | 10/23/2026",
-      "PDS-Maps and Drawings - REVISED SITE PLAN 10.7.2026 | 10/23/2026"
+      "PDS-Maps and Drawings - REVISED SITE PLAN 10.7.2026 | 10/23/2026",
+      "PDS-Action Letter - ADMINISTRATIVE APPROVAL 10.23.2026 | 12/01/2026"
     ],
     "appeal_end": "11/02/2026",
     "url": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Planning&TabName=Planning&capID1=26CAP&capID2=00000&capID3=00QWA&agencyCode=BOISE",
@@ -522,12 +523,27 @@
     "project": "PLN26-01002"
   },
   "BLD26-03658": {
-    "status": "Prescreen",
+    "status": "In Review",
     "documents": [
-      "PDS-Permit Application | 11/30/2026"
+      "PDS-Permit Application | 11/30/2026",
+      "PDS-Receipts - | 12/01/2026"
     ],
     "appeal_end": null,
     "url": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26CAP&capID2=00000&capID3=0104P&agencyCode=BOISE",
+    "project": "PLN26-00768"
+  },
+  "ESC26-01095": {
+    "status": "Pending Project Issuance",
+    "documents": [],
+    "appeal_end": null,
+    "url": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26CAP&capID2=00000&capID3=0109M&agencyCode=BOISE",
+    "project": "PLN26-00768"
+  },
+  "PRK26-00897": {
+    "status": "Ready",
+    "documents": [],
+    "appeal_end": null,
+    "url": "https://permits.cityofboise.org/CitizenAccess/Cap/CapDetail.aspx?Module=Building&TabName=Building&capID1=26CAP&capID2=00000&capID3=0109L&agencyCode=BOISE",
     "project": "PLN26-00768"
   }
 }

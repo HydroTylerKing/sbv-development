@@ -41,7 +41,7 @@ PLANSET = re.compile(r"PLAN SET|ARCHITECT|BUILDING PLANS|DRAWINGS|PERMIT PLANS|P
 DRAWING_KINDS = [
     ("Elevations", re.compile(r"ELEV|RENDER", re.I), r"ELEVATION|RENDERING", 2),
     ("Floor plans", re.compile(r"FLOOR", re.I), r"FLOOR PLAN|MAIN LEVEL|UPPER LEVEL|SECOND FLOOR|FIRST FLOOR", 2),
-    ("Site plan", re.compile(r"SITE PLAN|PLAT\b|LAYOUT", re.I), r"SITE PLAN|PLAT", 1),
+    ("Site plan", re.compile(r"SITE (AND \w+ )?PLAN|PLAT\b|LAYOUT", re.I), r"SITE PLAN|PLAT", 1),
     ("Landscape plan", re.compile(r"LANDSCAPE", re.I), r"LANDSCAPE PLAN|PLANTING", 1),
 ]
 DRAWINGS_VERSION = 2   # raise to redo every project's drawings on the next run
@@ -164,20 +164,31 @@ def download(run, rid, name):
     return None
 
 
-def pages_with(pdf, words, limit, skip=()):
-    """Pages whose text matches `words` (first page if none match). Uses pdftotext so big plan sets stay light on memory."""
+def page_texts(pdf):
+    """Text of each page, via pdftotext so big plan sets stay light on memory."""
     import subprocess
     try:
         text = subprocess.run(["pdftotext", "-q", pdf, "-"], capture_output=True, text=True, timeout=300).stdout
     except Exception:
-        return [1]
+        return []
     pages = text.split("\f")
     if pages and not pages[-1].strip():
         pages = pages[:-1]
-    hits = [i + 1 for i, t in enumerate(pages) if re.search(words, t, re.I) and i + 1 not in skip]
+    return pages
+
+
+def pages_with(pdf, words, limit, skip=()):
+    """Pages whose text matches `words`, leaving out pages in `skip`."""
+    pages = page_texts(pdf)
     if len(pages) <= 1:
-        return [1]
-    return hits[:limit]
+        return [1] if 1 not in skip else []
+    return [i + 1 for i, t in enumerate(pages) if re.search(words, t, re.I) and i + 1 not in skip][:limit]
+
+
+def picture_pages(pdf, limit, skip=()):
+    """Pages with almost no text (renderings and photos in a combined set)."""
+    pages = page_texts(pdf)
+    return [i + 1 for i, t in enumerate(pages) if len(re.sub(r"\s+", "", t)) < 120 and i + 1 not in skip][:limit]
 
 
 def page_width_in(pdf, page):
@@ -221,37 +232,49 @@ def refresh_drawings(p, candidates, run, data, report):
     plansets = sorted([c for c in cands if PLANSET.search(doc_title(c[1])) and not any(pat.search(doc_title(c[1])) for _, pat, _, _ in DRAWING_KINDS)],
                       key=lambda c: doc_date(c[1]) or dt.date.min, reverse=True)
     picks, used = [], {}
+    import hashlib
     for kind, pat, words, limit in DRAWING_KINDS:
-        own = newest([c for c in cands if pat.search(doc_title(c[1]))])
-        sources = ([own] if own else []) + plansets[:1]
+        mine = [c for c in cands if pat.search(doc_title(c[1]))]
+        top = max((doc_date(c[1]) or dt.date.min for c in mine), default=None)
+        owns = sorted([c for c in mine if (doc_date(c[1]) or dt.date.min) == top], key=lambda c: doc_title(c[1]))   # e.g. main + upper floor plan
+        sources = owns or plansets[:1]
+        n = 0
         for c in sources:
+            if n >= limit:
+                break
             pdf = pdf_of(c)
             if not pdf:
                 continue
-            taken = used.setdefault(pdf, set())
-            pages = pages_with(pdf, words, limit, skip=taken)
-            if not pages and c is own:
-                pages = [n for n in range(1, limit + 1) if n not in taken][:1] or [1]
-            if not pages:
-                continue
+            with open(pdf, "rb") as fh:
+                taken = used.setdefault(hashlib.md5(fh.read()).hexdigest(), set())   # same file posted twice counts once
+            want = limit - n if not owns else max(1, (limit - n) // max(1, len(owns) - sources.index(c)))
+            title = doc_title(c[1])
+            own = c in owns
+            pages = pages_with(pdf, words, want, skip=taken)
+            if not pages and kind == "Elevations" and re.search(r"RENDER", title, re.I):
+                pages = picture_pages(pdf, want, skip=taken)
+            first_named = min(((m.start(), k) for k, pt, _, _ in DRAWING_KINDS for m in [pt.search(title)] if m), default=(0, None))[1]
+            if not pages and own and first_named == kind:
+                pages = [x for x in range(1, want + 1) if x not in taken][:1]
             rid, entry = c
             name, up = doc_name(entry), entry.split(" | ")[-1]
-            for n, page in enumerate(pages, 1):
+            for page in pages:
+                n += 1
                 slug = re.sub(r"[^a-z0-9]+", "_", f"{p['id']}_{kind}_{n}".lower())
                 out = os.path.join(IMAGES, slug + ".jpg")
                 try:
                     render(run, pdf, page, out, rid)
                 except RuntimeError as err:
+                    n -= 1
                     report.append(f"WARNING       could not render {name} page {page}: {str(err).splitlines()[-1]}")
                     continue
                 taken.add(page)
-                k = "Plat" if kind == "Site plan" and "PLAT" in doc_title(entry).upper() else kind
-                cap = f"{nice_title(doc_title(entry))}, uploaded {up} ({rid})" + (f", page {page}" if c is not own else "")
+                k = "Plat" if kind == "Site plan" and "PLAT" in title.upper() else kind
+                cap = f"{nice_title(title)}, uploaded {up} ({rid})" + ("" if own and len(pages) == 1 and page == 1 else f", page {page}")
                 picks.append({"file": os.path.basename(out), "kind": k, "caption": cap,
                               "source": {"record": rid, "document": name, "uploaded": up, "page": page,
                                          "retrieved": TODAY.isoformat(),
                                          "redacted": os.environ.get("SBV_REDACT_CONTACTS", "true").lower() != "false"}})
-            break
     if picks:
         if not any(i["kind"] == "Elevations" for i in picks):
             picks[0]["caption"] += " (no elevations filed)"
