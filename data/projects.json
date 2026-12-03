@@ -1,6 +1,6 @@
 {
   "neighborhood": "South Boise Village",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "source_note": "City of Boise Development Tracker and Permitting & Licensing case files",
   "projects": [
     {
@@ -868,7 +868,7 @@
         {
           "id": "MIS26-00121",
           "type": "Application",
-          "status": "Issued"
+          "status": "Finaled"
         },
         {
           "id": "CZC26-00288",
