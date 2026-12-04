@@ -1,87 +1,69 @@
 {
   "neighborhood": "South Boise Village",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "source_note": "City of Boise Development Tracker and Permitting & Licensing case files",
   "projects": [
     {
-      "id": "PLN26-00768",
-      "address": "1113 W Garfield St",
-      "name": "Garfield Street ADU",
-      "kind": "ADU",
-      "summary": "Two-story, two-bedroom detached ADU in the side yard of a corner lot. The existing 1,309 SF house stays. The ADU entry faces S Denver Ave.",
-      "stage": "Zoning certificate approved",
+      "id": "PLN26-00096",
+      "address": "1303 W Howard St",
+      "name": "Montana Subdivision",
+      "kind": "Subdivision",
+      "summary": "Half-acre parcel divided into four buildable lots and one common driveway lot, with homes shown on each lot. Mode Homes is the developer.",
+      "stage": "Recommended for approval",
       "stage_tone": "decision",
-      "next_step": "Approved; the appeal period ended Nov 2, 2026 with no appeal posted. Building permits are next.",
-      "filed": "2026-08-14",
-      "last_activity": "2026-12-01",
-      "team": "Mode Homes (builder) · All Things Code (plans)",
+      "next_step": "Public hearing before City Council on Dec 8, 2026.",
+      "filed": "2026-01-26",
+      "last_activity": "2026-12-03",
+      "team": "Mode Homes · Timberline Surveying · Civilsphere Engineering",
       "attributes": {
         "Zoning": "R-1C (Residential: Traditional)",
-        "Lot": "0.21 ac, corner lot",
-        "Units": "1 existing house + 1 ADU",
-        "Size": "872 SF ADU (application); 900 SF max",
-        "Height": "2 stories · ridge 23′-3⅛″ (zone max 35′)",
-        "Setbacks": "Front 20′ · street side 15′ from back of future sidewalk · side 5′ · rear 15′",
-        "Parking": "1 existing carport space for the house; none required for ADU",
-        "Access": "Existing driveway; ADU walkway to S Denver Ave"
+        "Lot": "0.5 ac → 4 buildable lots + 1 common lot",
+        "Units": "4 single-family lots",
+        "Size": "Lots about 4,073 to 5,481 SF",
+        "Height": "Not shown on plat",
+        "Setbacks": "Meets R-1C minimums per staff",
+        "Parking": "Per lot, on site",
+        "Access": "Common driveway to W Howard St"
       },
       "applications": [
         {
-          "id": "CZC26-00249",
-          "type": "Zoning Certificate (ADU)",
-          "status": "Approved Oct 23, 2026"
-        },
-        {
-          "id": "BLD26-03658",
-          "type": "Building permit",
+          "id": "SUB26-00033",
+          "type": "Preliminary & Final Plat",
           "status": "In Review"
         },
         {
-          "id": "ESC26-01095",
-          "type": "Application",
-          "status": "Pending Project Issuance"
+          "id": "AWS26-00014",
+          "type": "Assured Water Supply",
+          "status": "Returned to Applicant"
         },
         {
-          "id": "PRK26-00897",
-          "type": "Application",
-          "status": "Ready"
+          "id": "NBR26-00037",
+          "type": "Neighborhood meeting list",
+          "status": "Complete"
         }
       ],
       "images": [
         {
-          "file": "pln26_00768_elevations_1.jpg",
-          "kind": "Elevations",
-          "caption": "Elevations 9.3.2026, uploaded 09/28/2026 (CZC26-00249)",
+          "file": "pln26_00096_site_plan_1.jpg",
+          "kind": "Plat",
+          "caption": "Revised Final Plat Dated 10-2-26, uploaded 11/04/2026 (SUB26-00033) (no elevations filed)",
           "source": {
-            "record": "CZC26-00249",
-            "document": "PDS-Maps and Drawings - ELEVATIONS 9.3.2026",
-            "uploaded": "09/28/2026",
+            "record": "SUB26-00033",
+            "document": "PDS-Maps and Drawings - REVISED FINAL PLAT DATED 10-2-26",
+            "uploaded": "11/04/2026",
             "page": 1,
             "retrieved": "2026-12-01",
             "redacted": true
           }
         },
         {
-          "file": "pln26_00768_floor_plans_1.jpg",
-          "kind": "Floor plans",
-          "caption": "Floor Plans 9.3.2026, uploaded 09/28/2026 (CZC26-00249)",
+          "file": "pln26_00096_landscape_plan_1.jpg",
+          "kind": "Landscape plan",
+          "caption": "Revised Landscape Plan Dated 8-27-26, uploaded 08/27/2026 (SUB26-00033)",
           "source": {
-            "record": "CZC26-00249",
-            "document": "PDS-Maps and Drawings - FLOOR PLANS 9.3.2026",
-            "uploaded": "09/28/2026",
-            "page": 1,
-            "retrieved": "2026-12-01",
-            "redacted": true
-          }
-        },
-        {
-          "file": "pln26_00768_site_plan_1.jpg",
-          "kind": "Site plan",
-          "caption": "Revised Site Plan 10.7.2026, uploaded 10/23/2026 (CZC26-00249)",
-          "source": {
-            "record": "CZC26-00249",
-            "document": "PDS-Maps and Drawings - REVISED SITE PLAN 10.7.2026",
-            "uploaded": "10/23/2026",
+            "record": "SUB26-00033",
+            "document": "PDS-Maps and Drawings - REVISED LANDSCAPE PLAN DATED 8-27-26",
+            "uploaded": "08/27/2026",
             "page": 1,
             "retrieved": "2026-12-01",
             "redacted": true
@@ -89,173 +71,226 @@
         }
       ],
       "timeline": {
-        "step": 5,
+        "step": 3,
         "flag": null,
-        "note": "Approved; appeal period ended Nov 2",
+        "note": "Hearing Dec 8",
         "dates": {
-          "0": "2026-08-26",
-          "1": "2026-08-28",
-          "3": "2026-10-21",
-          "4": "2026-10-23",
-          "5": "2026-11-03"
+          "1": "2026-07-03",
+          "3": "2026-11-25"
         }
       },
       "first_seen": "2026-10-01",
-      "primary_app": "CZC26-00249",
+      "primary_app": "SUB26-00033",
       "lot_addresses": [
-        "1113 W GARFIELD ST"
+        "1303 W HOWARD ST"
       ],
       "notice": {
-        "kind": "Administrative decision notice",
-        "record": "CZC26-00249",
-        "document": "PDS-Maps and Drawings - NOTICING RADIUS MAP",
-        "uploaded": "10/21/2026",
-        "addresses": [
-          "1910 S DENVER AVE",
-          "1911 S DENVER AVE",
-          "1119 W GARFIELD ST",
-          "1047 W GARFIELD ST",
-          "1120 W GARFIELD ST",
-          "1817 S DENVER AVE"
-        ]
+        "kind": "Planning & Zoning Commission hearing notice",
+        "record": "SUB26-00033",
+        "document": "PDS-Project Report/Memo - PROJECT REPORT FOR THE SEPTEMBER 14, 2026 PLANNING AND ZONING MEETING",
+        "uploaded": "",
+        "radius_ft": 500,
+        "basis": "Staff report: radius notices mailed to properties within 500 feet"
       },
       "flags": [
         {
-          "type": "appeal_window",
-          "status": "past",
-          "deadline": "2026-11-02",
-          "record": "CZC26-00249",
-          "label": "Appeal window open",
-          "detail": "Staff approved the ADU on Oct 23. Anyone may appeal the decision by Nov 2, 2026 (the city's notice says fees apply)."
+          "type": "hearing",
+          "status": "open",
+          "record": "SUB26-00033",
+          "label": "Public hearing Dec 8",
+          "detail": "City Council hearing on Dec 8, 2026. Testimony can be given in writing beforehand or at the hearing.",
+          "key": "hearing:SUB26-00033",
+          "deadline": "2026-12-08"
+        },
+        {
+          "type": "subdivision",
+          "status": "info",
+          "record": "SUB26-00033",
+          "label": "New lots (subdivision)",
+          "detail": "Half-acre parcel divided into 4 buildable lots on a common driveway; arborist report filed."
         }
       ],
       "contact": {
-        "planner": "Mel Trout",
-        "email": "mtrout@cityofboise.org",
-        "phone": "208-608-7100",
-        "source": "CZC26-00249 legal notice"
+        "planner": "David Moser",
+        "email": "DMoser@cityofboise.org",
+        "phone": "208-608-7087",
+        "source": "SUB26-00033 action letter"
       },
       "drawings_v": 2,
       "documents": [
         {
-          "record": "CZC26-00249",
+          "record": "SUB26-00033",
+          "category": "Project Report/Memo",
+          "title": "Project Memo For The December 8, 2026 City Council Meeting",
+          "date": "2026-12-03"
+        },
+        {
+          "record": "SUB26-00033",
           "category": "Action Letter",
-          "title": "Administrative Approval 10.23.2026",
-          "date": "2026-12-01"
+          "title": "Action Letter From The November 17, 2026 City Council Meeting",
+          "date": "2026-11-24"
         },
         {
-          "record": "CZC26-00249",
-          "category": "Agency Comments",
-          "title": "Pw Drainage Comments 9.15.2026",
-          "date": "2026-10-23"
+          "record": "SUB26-00033",
+          "category": "Project Report/Memo",
+          "title": "Project Memo For The November 17, 2026 City Council Meeting",
+          "date": "2026-11-12"
         },
         {
-          "record": "CZC26-00249",
-          "category": "Agency Comments",
-          "title": "Boise Parks Comments 10.7.2026",
-          "date": "2026-10-23"
+          "record": "SUB26-00033",
+          "category": "Minutes",
+          "title": "Verbatim Minutes From The September 14, 2026 Planning And Zoning Commission Meeting",
+          "date": "2026-11-04"
         },
         {
-          "record": "CZC26-00249",
-          "category": "Agency Comments",
-          "title": "Pw Sewer Comments 10.5.2026",
-          "date": "2026-10-23"
-        },
-        {
-          "record": "CZC26-00249",
-          "category": "Agency Comments",
-          "title": "Boise Fire Comments 10.9.2026",
-          "date": "2026-10-23"
-        },
-        {
-          "record": "CZC26-00249",
-          "category": "Agency Comments",
-          "title": "Veolia Water Comments 10.2.2026",
-          "date": "2026-10-23"
-        },
-        {
-          "record": "CZC26-00249",
-          "category": "Agency Comments",
-          "title": "ACHD Comments 10.7.2026",
-          "date": "2026-10-23"
-        },
-        {
-          "record": "CZC26-00249",
+          "record": "SUB26-00033",
           "category": "Maps and Drawings",
-          "title": "Revised Site Plan 10.7.2026",
-          "date": "2026-10-23"
+          "title": "Revised Preliminary Plat Dated 10-2-26",
+          "date": "2026-11-04"
         },
         {
-          "record": "CZC26-00249",
-          "category": "Legal Notice",
-          "title": "Pz_administrative Legal Notice",
-          "date": "2026-10-21"
+          "record": "SUB26-00033",
+          "category": "Maps and Drawings",
+          "title": "Revised Final Plat Dated 10-2-26",
+          "date": "2026-11-04"
         },
         {
-          "record": "CZC26-00249",
+          "record": "SUB26-00033",
+          "category": "Action Letter",
+          "title": "Action Letter For The September 14, 2026 Planning And Zoning Commission Meeting",
+          "date": "2026-09-17"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Project Report/Memo",
+          "title": "Project Report For The September 14, 2026 Planning And Zoning Meeting",
+          "date": "2026-09-08"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Agency Comments",
+          "title": "Fire Department Comments",
+          "date": "2026-08-31"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Agency Comments",
+          "title": "Public Works Solid Waste Comments",
+          "date": "2026-08-31"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Agency Comments",
+          "title": "Public Works Sewer Comments",
+          "date": "2026-08-31"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Agency Comments",
+          "title": "Public Works Street Lights",
+          "date": "2026-08-31"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Agency Comments",
+          "title": "Parks And Recreation Department Comments",
+          "date": "2026-08-31"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Agency Comments",
+          "title": "Public Works Hillside Drainage Comments",
+          "date": "2026-08-31"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Agency Comments",
+          "title": "Central District Health Letter",
+          "date": "2026-08-31"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Agency Comments",
+          "title": "ACHD Comments",
+          "date": "2026-08-31"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Agency Comments",
+          "title": "South Boise Mutual Irrigation Company Comments",
+          "date": "2026-08-31"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Maps and Drawings",
+          "title": "Revised Final Plat Dated 8-27-26",
+          "date": "2026-08-27"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Maps and Drawings",
+          "title": "Revised Landscape Plan Dated 8-27-26",
+          "date": "2026-08-27"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Maps and Drawings",
+          "title": "Revised Preliminary Plat Dated 8-27-26",
+          "date": "2026-08-27"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Maps and Drawings",
+          "title": "Land Use Map",
+          "date": "2026-08-25"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Maps and Drawings",
+          "title": "Aerial Map",
+          "date": "2026-08-25"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Maps and Drawings",
+          "title": "Zoning Map",
+          "date": "2026-08-25"
+        },
+        {
+          "record": "SUB26-00033",
+          "category": "Correspondence",
+          "title": "Notification Letter For The September 14, 2026 Planning And Zoning Commission Meeting",
+          "date": "2026-08-19"
+        },
+        {
+          "record": "SUB26-00033",
           "category": "Letter of Intent",
-          "title": "Letter Of Explanation 9.3.2026",
-          "date": "2026-09-28"
+          "title": "Letter Of Explanation",
+          "date": "2026-07-30"
         },
         {
-          "record": "CZC26-00249",
+          "record": "SUB26-00033",
           "category": "Maps and Drawings",
-          "title": "Site Plan 9.3.2026",
-          "date": "2026-09-28"
+          "title": "Final Plat",
+          "date": "2026-07-30"
         },
         {
-          "record": "CZC26-00249",
+          "record": "SUB26-00033",
           "category": "Maps and Drawings",
-          "title": "Elevations 9.3.2026",
-          "date": "2026-09-28"
+          "title": "Preliminary Plat",
+          "date": "2026-07-30"
         },
         {
-          "record": "CZC26-00249",
+          "record": "SUB26-00033",
           "category": "Maps and Drawings",
-          "title": "Floor Plans 9.3.2026",
-          "date": "2026-09-28"
+          "title": "Landscape Plan",
+          "date": "2026-07-30"
         },
         {
-          "record": "PLN26-00768",
+          "record": "SUB26-00033",
           "category": "Concept Review Summary Report",
           "title": "Concept Review Summary Report",
-          "date": "2026-08-28"
-        },
-        {
-          "record": "PLN26-00768",
-          "category": "Other Small Docs",
-          "title": "Site Plan",
-          "date": "2026-08-27"
-        },
-        {
-          "record": "PLN26-00768",
-          "category": "Other Small Docs",
-          "title": "Site Plan",
-          "date": "2026-08-27"
-        },
-        {
-          "record": "PLN26-00768",
-          "category": "Other Small Docs",
-          "title": "Site Plan",
-          "date": "2026-08-14"
-        },
-        {
-          "record": "PLN26-00567",
-          "category": "Concept Review Summary Report",
-          "title": "Concept Review Summary Report",
-          "date": "2026-07-22"
-        },
-        {
-          "record": "PLN26-00567",
-          "category": "Other Small Docs",
-          "title": "Updated Site Plan, 2 ADUS",
-          "date": "2026-07-15"
-        },
-        {
-          "record": "PLN26-00567",
-          "category": "Other Small Docs",
-          "title": "Site Plan",
-          "date": "2026-06-10"
+          "date": "2026-07-30"
         }
       ]
     },
@@ -426,174 +461,6 @@
       },
       "drawings_v": 2,
       "documents": [
-        {
-          "record": "CZC26-00227",
-          "category": "Project Report/Memo",
-          "title": "Appeal Memo For The December 7, 2026 HE Hearing",
-          "date": "2026-11-30"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Land Use Map",
-          "date": "2026-11-24"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Zoning Map",
-          "date": "2026-11-24"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Aerial Map",
-          "date": "2026-11-24"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Correspondence",
-          "title": "Notification Letter For The December 7, 2026 HE Hearing",
-          "date": "2026-11-18"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Legal Notice",
-          "title": "HE Notice",
-          "date": "2026-11-17"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Appeals",
-          "title": "Appeal Application & Memoranda 10/19/2026",
-          "date": "2026-11-10"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Appeals",
-          "title": "Appeal To HE Received On October 19, 2026, Not Scheduled",
-          "date": "2026-10-22"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Action Letter",
-          "title": "Admin Approval Letter Issued 10/9/2026",
-          "date": "2026-10-09"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Legal Notice",
-          "title": "Admin Notice",
-          "date": "2026-10-07"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Correspondence",
-          "title": "Fire Comment Response Letter 9/29/2026",
-          "date": "2026-10-07"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Agency Comments",
-          "title": "Parks And Recreation Department Agency Comments 9/11/2026",
-          "date": "2026-10-05"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Agency Comments",
-          "title": "Sewer Agency Comments 9/8/2026",
-          "date": "2026-10-05"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Agency Comments",
-          "title": "Fire Department Agency Comments 9/11/2026",
-          "date": "2026-10-05"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Agency Comments",
-          "title": "Hillside Drainage Agency Comments 9/15/2026",
-          "date": "2026-10-05"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Agency Comments",
-          "title": "Fire Department Agency Comments V2 10/5/2026",
-          "date": "2026-10-05"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Agency Comments",
-          "title": "Veolia Water Idaho Agency Comments 9/8/2026",
-          "date": "2026-10-05"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Letter of Intent",
-          "title": "Fire Comment Response Letter 9/29/2026",
-          "date": "2026-10-05"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Site Plan V2 9/23/2026",
-          "date": "2026-09-25"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Floor Plans V2 9/23/2026",
-          "date": "2026-09-25"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Landscape Plan V2 9/23/2026",
-          "date": "2026-09-25"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Elevations V2 9/23/2026",
-          "date": "2026-09-25"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Agency Comments",
-          "title": "ACHD Agency Comments 9/14/2026",
-          "date": "2026-09-17"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Letter of Intent",
-          "title": "Letter Of Intent 8/25/2026",
-          "date": "2026-09-01"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Site Plan 8/25/2026",
-          "date": "2026-09-01"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Landscape Plan 8/25/2026",
-          "date": "2026-09-01"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Elevations 8/25/2026",
-          "date": "2026-09-01"
-        },
-        {
-          "record": "CZC26-00227",
-          "category": "Maps and Drawings",
-          "title": "Floor Plans 8/25/2026",
-          "date": "2026-09-01"
-        },
         {
           "record": "PLN26-00594",
           "category": "Other Small Docs",
@@ -913,315 +780,6 @@
           "category": "Permit",
           "title": "Permit",
           "date": "2026-06-10"
-        }
-      ]
-    },
-    {
-      "id": "PLN26-00096",
-      "address": "1303 W Howard St",
-      "name": "Montana Subdivision",
-      "kind": "Subdivision",
-      "summary": "Half-acre parcel divided into four buildable lots and one common driveway lot, with homes shown on each lot. Mode Homes is the developer.",
-      "stage": "Recommended for approval",
-      "stage_tone": "decision",
-      "next_step": "Public hearing before City Council on Dec 8, 2026.",
-      "filed": "2026-01-26",
-      "last_activity": "2026-11-24",
-      "team": "Mode Homes · Timberline Surveying · Civilsphere Engineering",
-      "attributes": {
-        "Zoning": "R-1C (Residential: Traditional)",
-        "Lot": "0.5 ac → 4 buildable lots + 1 common lot",
-        "Units": "4 single-family lots",
-        "Size": "Lots about 4,073 to 5,481 SF",
-        "Height": "Not shown on plat",
-        "Setbacks": "Meets R-1C minimums per staff",
-        "Parking": "Per lot, on site",
-        "Access": "Common driveway to W Howard St"
-      },
-      "applications": [
-        {
-          "id": "SUB26-00033",
-          "type": "Preliminary & Final Plat",
-          "status": "In Review"
-        },
-        {
-          "id": "AWS26-00014",
-          "type": "Assured Water Supply",
-          "status": "Returned to Applicant"
-        },
-        {
-          "id": "NBR26-00037",
-          "type": "Neighborhood meeting list",
-          "status": "Complete"
-        }
-      ],
-      "images": [
-        {
-          "file": "pln26_00096_site_plan_1.jpg",
-          "kind": "Plat",
-          "caption": "Revised Final Plat Dated 10-2-26, uploaded 11/04/2026 (SUB26-00033) (no elevations filed)",
-          "source": {
-            "record": "SUB26-00033",
-            "document": "PDS-Maps and Drawings - REVISED FINAL PLAT DATED 10-2-26",
-            "uploaded": "11/04/2026",
-            "page": 1,
-            "retrieved": "2026-12-01",
-            "redacted": true
-          }
-        },
-        {
-          "file": "pln26_00096_landscape_plan_1.jpg",
-          "kind": "Landscape plan",
-          "caption": "Revised Landscape Plan Dated 8-27-26, uploaded 08/27/2026 (SUB26-00033)",
-          "source": {
-            "record": "SUB26-00033",
-            "document": "PDS-Maps and Drawings - REVISED LANDSCAPE PLAN DATED 8-27-26",
-            "uploaded": "08/27/2026",
-            "page": 1,
-            "retrieved": "2026-12-01",
-            "redacted": true
-          }
-        }
-      ],
-      "timeline": {
-        "step": 3,
-        "flag": null,
-        "note": "Hearing Dec 8",
-        "dates": {
-          "1": "2026-07-03",
-          "3": "2026-11-25"
-        }
-      },
-      "first_seen": "2026-10-01",
-      "primary_app": "SUB26-00033",
-      "lot_addresses": [
-        "1303 W HOWARD ST"
-      ],
-      "notice": {
-        "kind": "Planning & Zoning Commission hearing notice",
-        "record": "SUB26-00033",
-        "document": "PDS-Project Report/Memo - PROJECT REPORT FOR THE SEPTEMBER 14, 2026 PLANNING AND ZONING MEETING",
-        "uploaded": "",
-        "radius_ft": 500,
-        "basis": "Staff report: radius notices mailed to properties within 500 feet"
-      },
-      "flags": [
-        {
-          "type": "hearing",
-          "status": "open",
-          "record": "SUB26-00033",
-          "label": "Public hearing Dec 8",
-          "detail": "City Council hearing on Dec 8, 2026. Testimony can be given in writing beforehand or at the hearing.",
-          "key": "hearing:SUB26-00033",
-          "deadline": "2026-12-08"
-        },
-        {
-          "type": "subdivision",
-          "status": "info",
-          "record": "SUB26-00033",
-          "label": "New lots (subdivision)",
-          "detail": "Half-acre parcel divided into 4 buildable lots on a common driveway; arborist report filed."
-        }
-      ],
-      "contact": {
-        "planner": "David Moser",
-        "email": "DMoser@cityofboise.org",
-        "phone": "208-608-7087",
-        "source": "SUB26-00033 action letter"
-      },
-      "drawings_v": 2,
-      "documents": [
-        {
-          "record": "SUB26-00033",
-          "category": "Action Letter",
-          "title": "Action Letter From The November 17, 2026 City Council Meeting",
-          "date": "2026-11-24"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Project Report/Memo",
-          "title": "Project Memo For The November 17, 2026 City Council Meeting",
-          "date": "2026-11-12"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Minutes",
-          "title": "Verbatim Minutes From The September 14, 2026 Planning And Zoning Commission Meeting",
-          "date": "2026-11-04"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Revised Preliminary Plat Dated 10-2-26",
-          "date": "2026-11-04"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Revised Final Plat Dated 10-2-26",
-          "date": "2026-11-04"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Action Letter",
-          "title": "Action Letter For The September 14, 2026 Planning And Zoning Commission Meeting",
-          "date": "2026-09-17"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Project Report/Memo",
-          "title": "Project Report For The September 14, 2026 Planning And Zoning Meeting",
-          "date": "2026-09-08"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Agency Comments",
-          "title": "Fire Department Comments",
-          "date": "2026-08-31"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Agency Comments",
-          "title": "Public Works Solid Waste Comments",
-          "date": "2026-08-31"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Agency Comments",
-          "title": "Public Works Sewer Comments",
-          "date": "2026-08-31"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Agency Comments",
-          "title": "Public Works Street Lights",
-          "date": "2026-08-31"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Agency Comments",
-          "title": "Parks And Recreation Department Comments",
-          "date": "2026-08-31"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Agency Comments",
-          "title": "Public Works Hillside Drainage Comments",
-          "date": "2026-08-31"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Agency Comments",
-          "title": "Central District Health Letter",
-          "date": "2026-08-31"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Agency Comments",
-          "title": "ACHD Comments",
-          "date": "2026-08-31"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Agency Comments",
-          "title": "South Boise Mutual Irrigation Company Comments",
-          "date": "2026-08-31"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Revised Final Plat Dated 8-27-26",
-          "date": "2026-08-27"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Revised Landscape Plan Dated 8-27-26",
-          "date": "2026-08-27"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Revised Preliminary Plat Dated 8-27-26",
-          "date": "2026-08-27"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Land Use Map",
-          "date": "2026-08-25"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Aerial Map",
-          "date": "2026-08-25"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Zoning Map",
-          "date": "2026-08-25"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Correspondence",
-          "title": "Notification Letter For The September 14, 2026 Planning And Zoning Commission Meeting",
-          "date": "2026-08-19"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Letter of Intent",
-          "title": "Letter Of Explanation",
-          "date": "2026-07-30"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Final Plat",
-          "date": "2026-07-30"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Preliminary Plat",
-          "date": "2026-07-30"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Maps and Drawings",
-          "title": "Landscape Plan",
-          "date": "2026-07-30"
-        },
-        {
-          "record": "SUB26-00033",
-          "category": "Concept Review Summary Report",
-          "title": "Concept Review Summary Report",
-          "date": "2026-07-30"
-        },
-        {
-          "record": "PLN26-00096",
-          "category": "Concept Review Summary Report",
-          "title": "Concept Review Summary Report",
-          "date": "2026-06-22"
-        },
-        {
-          "record": "PLN26-00096",
-          "category": "Other Small Docs",
-          "title": "Updated Layout 3/4/2026",
-          "date": "2026-03-11"
-        },
-        {
-          "record": "PLN26-00096",
-          "category": "Concept Review Summary Report",
-          "title": "Concept Review Summary Report",
-          "date": "2026-03-11"
-        },
-        {
-          "record": "PLN26-00096",
-          "category": "Other Small Docs",
-          "title": "Updated 5-lot Layout 2/12/2026",
-          "date": "2026-02-23"
         }
       ]
     },
@@ -2053,6 +1611,11 @@
       "id": "PLN23-00039",
       "address": "1614 W Highland St",
       "note": "Variance for rear setback and ADU. Expired."
+    },
+    {
+      "id": "PLN26-00768",
+      "address": "1113 W Garfield St",
+      "note": "Garfield Street ADU. Approved Nov 3, 2026; no appeal."
     }
   ],
   "changelog": [
@@ -2271,6 +1834,12 @@
       "project": "PLN26-00096",
       "address": "1303 W Howard St",
       "change": "Drawings updated from Revised Final Plat Dated 10-2-26, Revised Landscape Plan Dated 8-27-26."
+    },
+    {
+      "date": "2026-12-04",
+      "project": "PLN26-00768",
+      "address": "1113 W Garfield St",
+      "change": "Moved to inactive: Approved Nov 3, 2026; no appeal."
     }
   ],
   "record_urls": {
