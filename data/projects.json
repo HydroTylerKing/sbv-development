@@ -1,6 +1,6 @@
 {
   "neighborhood": "South Boise Village",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "source_note": "City of Boise Development Tracker and Permitting & Licensing case files",
   "projects": [
     {
@@ -95,7 +95,7 @@
       "flags": [
         {
           "type": "hearing",
-          "status": "open",
+          "status": "past",
           "record": "SUB26-00033",
           "label": "Public hearing Dec 8",
           "detail": "City Council hearing on Dec 8, 2026. Testimony can be given in writing beforehand or at the hearing.",
@@ -1280,6 +1280,12 @@
       "project": "PLN26-00594",
       "address": "1911 S Manitou Ave",
       "change": "Appeal filed on CZC26-00227."
+    },
+    {
+      "date": "2026-12-09",
+      "project": "PLN26-00096",
+      "address": "1303 W Howard St",
+      "change": "Hearing date passed."
     }
   ],
   "record_urls": {
