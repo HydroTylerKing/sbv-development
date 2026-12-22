@@ -1,6 +1,6 @@
 {
   "neighborhood": "South Boise Village",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "source_note": "City of Boise Development Tracker and Permitting & Licensing case files",
   "projects": [
     {
@@ -1023,24 +1023,6 @@
     }
   ],
   "changelog": [
-    {
-      "date": "2026-10-22",
-      "project": "PLN26-00344",
-      "address": "1529 S Vermont Ave",
-      "change": "Rear-setback variance CVA26-00032 withdrawn; Hearing Examiner accepted the withdrawal Sep 14."
-    },
-    {
-      "date": "2026-10-22",
-      "project": "PLN26-00594",
-      "address": "1911 S Manitou Ave",
-      "change": "Related zoning certificate CZC26-00227 found, approved Oct 9; revised V2 elevations and site plan (Sep 23) added."
-    },
-    {
-      "date": "2026-10-22",
-      "project": "PLN26-00096",
-      "address": "1303 W Howard St",
-      "change": "Related records found: Assured Water Supply returned to applicant; neighborhood meeting complete."
-    },
     {
       "date": "2026-10-23",
       "project": "PLN26-00768",
