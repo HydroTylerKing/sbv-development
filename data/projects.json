@@ -1,6 +1,6 @@
 {
   "neighborhood": "South Boise Village",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "source_note": "City of Boise Development Tracker and Permitting & Licensing case files",
   "projects": [
     {
@@ -1023,18 +1023,6 @@
     }
   ],
   "changelog": [
-    {
-      "date": "2026-10-23",
-      "project": "PLN26-00768",
-      "address": "1113 W Garfield St",
-      "change": "ADU zoning certificate CZC26-00249 approved Oct 23; appeal period ends Nov 2. Revised site plan (Oct 7) added."
-    },
-    {
-      "date": "2026-10-23",
-      "project": "PLN26-00594",
-      "address": "1911 S Manitou Ave",
-      "change": "Approval appealed to the Hearing Examiner Oct 19; hearing not yet scheduled."
-    },
     {
       "date": "2026-10-31",
       "project": "PLN26-00941",
