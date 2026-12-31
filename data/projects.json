@@ -1,6 +1,6 @@
 {
   "neighborhood": "South Boise Village",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "source_note": "City of Boise Development Tracker and Permitting & Licensing case files",
   "projects": [
     {
@@ -1023,30 +1023,6 @@
     }
   ],
   "changelog": [
-    {
-      "date": "2026-10-31",
-      "project": "PLN26-00941",
-      "address": "1516 W Williams St",
-      "change": "New project added automatically: Planning project."
-    },
-    {
-      "date": "2026-10-31",
-      "project": "PLN26-00941",
-      "address": "1516 W Williams St",
-      "change": "Drawings updated from PDS-Other Small Docs - ELEVATIONS 10-19-2026, PDS-Other Small Docs - UPDATED SITE PLAN 10-19-2026."
-    },
-    {
-      "date": "2026-10-31",
-      "project": "PLN26-00954",
-      "address": "1513 S Michigan Ave",
-      "change": "New project added automatically: Demolish existing Single Family Dwelling. Then do a Small Lot with Single-Family Attached Homes."
-    },
-    {
-      "date": "2026-10-31",
-      "project": "PLN26-00954",
-      "address": "1513 S Michigan Ave",
-      "change": "Drawings updated from PDS-Other Small Docs - SITE PLAN AND LANDSCAPE PLAN."
-    },
     {
       "date": "2026-11-02",
       "project": "PLN26-00941",
